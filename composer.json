@@ -1,0 +1,49 @@
+{
+    "name": "bulko/bulko-mailer",
+    "description": "Symfony Mailer transport and Laravel mail driver for the Bulko SMTP relay (smtp.bulko.io): bulko+smtp://USER:PASS@default",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["bulko", "smtp", "mailer", "symfony", "laravel", "email", "transport", "smtp-relay", "cold-email"],
+    "homepage": "https://bulko.io/?utm_source=packagist&utm_medium=registry&utm_campaign=php_mailer",
+    "support": {
+        "issues": "https://github.com/blureshot/bulko-php-mailer/issues",
+        "source": "https://github.com/blureshot/bulko-php-mailer",
+        "docs": "https://bulko.io/en/docs/?utm_source=packagist&utm_medium=registry&utm_campaign=php_mailer"
+    },
+    "authors": [
+        {"name": "Bulko", "email": "support@bulko.io", "homepage": "https://bulko.io/?utm_source=packagist&utm_medium=registry&utm_campaign=php_mailer"}
+    ],
+    "require": {
+        "php": ">=8.1",
+        "symfony/mailer": "^6.4 || ^7.0 || ^8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0",
+        "illuminate/support": "^10.0 || ^11.0 || ^12.0",
+        "illuminate/mail": "^10.0 || ^11.0 || ^12.0",
+        "orchestra/testbench": "^8.0 || ^9.0 || ^10.0"
+    },
+    "suggest": {
+        "illuminate/mail": "Needed to use the 'bulko' mail driver in Laravel (9+, auto-discovered)"
+    },
+    "autoload": {
+        "psr-4": {"Bulko\\Mailer\\": "src/"}
+    },
+    "autoload-dev": {
+        "psr-4": {"Bulko\\Mailer\\Tests\\": "tests/"}
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["Bulko\\Mailer\\Laravel\\BulkoMailServiceProvider"]
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {"composer/package-versions-deprecated": true}
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
